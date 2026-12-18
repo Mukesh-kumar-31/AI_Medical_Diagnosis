@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Medical Assistant</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h1>AI Medical Assistant</h1>
+
+    <p>
+        Enter your health-related question
+        to find general medical information.
+    </p>
+
+    <form action="/check" method="POST">
+
+        <label>Describe your symptoms:</label>
+
+        <textarea
+            name="symptoms"
+            placeholder="Example: I have a headache and fever..."
+            maxlength="1000"
+            required></textarea>
+
+        <button type="submit">
+            Analyze Symptoms
+        </button>
+
+    </form>
+
+    <a href="/history">View Previous History</a>
+
+    <p class="notice">
+        This tool provides educational information only.
+        It does not diagnose diseases or replace a doctor.
+    </p>
+
+</div>
+</body>
+</html>

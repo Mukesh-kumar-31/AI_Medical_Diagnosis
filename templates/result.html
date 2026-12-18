@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Medical Information Report</h1>
+
+    <h3>Your Input:</h3>
+    <p>{{ symptoms }}</p>
+
+    {% if result.warning %}
+        <div class="warning">
+            <h2>Emergency Warning</h2>
+            <p>{{ result.information }}</p>
+        </div>
+    {% else %}
+        <div class="result">
+            <h2>{{ result.topic }}</h2>
+
+            <p>{{ result.information }}</p>
+
+            <p>
+                NLP Matching Score:
+                {{ result.score }}%
+            </p>
+        </div>
+    {% endif %}
+
+    <p class="notice">
+        This is not a medical diagnosis.
+        Please consult a qualified doctor.
+    </p>
+
+    <a href="/">Check Again</a>
+    <br>
+    <a href="/history">View History</a>
+
+</div>
+</body>
+</html>
